@@ -1,4 +1,4 @@
-export type Level = 'strong' | 'medium' | 'mild'
+export type Level = 'strong' | 'medium' | 'mild' | 'max'
 export type Category = 'profanity' | 'sexual' | 'insult' | 'slur' | 'custom'
 
 export interface Match {
@@ -13,7 +13,7 @@ export interface Match {
 }
 
 export interface Options {
-  /** Lowest level to report. "strong" (default) reports only strong words, "mild" reports everything. */
+  /** Lowest level to report. "strong" (default) reports only strong words, "max" reports everything, including insults that are also ordinary words. */
   level?: Level
   /** Only these categories. Default: all. */
   categories?: Exclude<Category, 'custom'>[]

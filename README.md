@@ -14,7 +14,7 @@ Or use it in a web page without installing anything:
 
 ```html
 <script type="module">
-  import { check } from 'https://cdn.jsdelivr.net/gh/srxnvseid/azerbaijani-profanity-engine@v0.1.0/src/index.js'
+  import { check } from 'https://cdn.jsdelivr.net/gh/srxnvseid/azerbaijani-profanity-engine@v0.2.0/src/index.js'
 </script>
 ```
 
@@ -43,7 +43,7 @@ if (!result.ok) {
 | `text` | The word as the person wrote it |
 | `start`, `end` | Its position in the text |
 | `word` | The dictionary word it matched |
-| `level` | `strong`, `medium` or `mild` |
+| `level` | `strong`, `medium`, `mild` or `max` |
 | `category` | `profanity`, `sexual`, `insult`, `slur`, or `custom` for your own words |
 
 ## 3. Choose how strict it is
@@ -62,7 +62,7 @@ filter.isClean('Filankəsin evi')  // false
 
 | Setting | Meaning |
 |---|---|
-| `level` | `strong` (default): only heavy swearing. `medium`: also common insults. `mild`: also light insults |
+| `level` | `strong` (default): only heavy swearing. `medium`: also common insults. `mild`: also light insults. `max`: also insults that are ordinary words too, like `heyvan` (animal) |
 | `categories` | Only these categories. Default: all |
 | `allow` | Words that always pass, with everything that starts with them |
 | `block` | Your own words. Azerbaijani endings are added for you |
@@ -74,6 +74,7 @@ Create the filter once and reuse it.
 | A marketplace or a comment section | `strong` |
 | A chat or a game | `medium`, with `mask` |
 | A school or children's app | `mild` |
+| A place where a person reviews every match | `max` |
 
 ## 4. Use it well
 
@@ -82,11 +83,24 @@ Create the filter once and reuse it.
 - Show the person which word was found, so they can fix it.
 - For the first week, only log matches. Then turn on blocking.
 
+## When in doubt, it reports
+
+A missed swear word is worse than a false alarm, so this engine prefers false alarms. A word that is mostly used as a swear is reported even if it also has a rare clean meaning.
+
+That means you will sometimes see a clean word reported. Plan for it:
+
+- Let people edit their text and try again. Do not ban anyone because of one match.
+- Pass clean words your users need in `allow`.
+- Use `max` only if you accept many false alarms. It reports everyday words such as `heyvan`.
+
+Common everyday words are still protected: every change is tested against [a list of them](test/clean.txt).
+
 ## What it handles
 
 - Azerbaijani word endings
 - Text typed without ə, ş, ı, ç, ğ, ö, ü
 - Cyrillic letters, also mixed with Latin ones
+- Russian, Turkish and English swear words that people in Azerbaijan often use
 - Digits and symbols used as letters
 - Spaces, dots and repeated letters inside a word
 
@@ -106,7 +120,7 @@ To add a word yourself:
 
 1. Add it to [`src/words.js`](src/words.js). The top of the file explains the fields.
 2. Add similar clean words to [`test/clean.txt`](test/clean.txt).
-3. Run `npm test`. A word that makes a clean word fail is not accepted.
+3. Run `npm test`. If a common clean word fails, narrow the new word or put it in `max`.
 
 ## Credits
 

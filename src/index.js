@@ -1,6 +1,6 @@
 import { WORDS, ALLOW } from './words.js'
 
-const LEVELS = { strong: 3, medium: 2, mild: 1 }
+const LEVELS = { strong: 4, medium: 3, mild: 2, max: 1 }
 
 // Endings, compared without diacritics (ə→e, ı→i, ş→s …) and without double letters.
 const NOUN = 'lar|ler|i|u|si|su|im|um|in|un|imiz|umuz|iniz|unuz|nin|nun|a|e|ya|ye|na|ne|ni|nu|da|de|ta|te|dan|den|tan|ten|nan|nen|daki|deki|la|le|ca|ce|casina|cesine|siz|suz|li|lu|liq|lik|luq|luk|lig|lug|liy|luy|ci|cu|dir|dur|tir|tur|di|du|ti|tu|mis|mus|am|em|yam|yem|san|sen|siniz|sunuz|iq|ik|uq|uk|yiq|yik|iv|uv|ki'
@@ -21,7 +21,8 @@ const SHAPE = { а: 'a', в: 'b', е: 'e', к: 'k', м: 'm', н: 'h', о: 'oö',
 const COMPOSED = { 'c\u0327': 'ç', 's\u0327': 'ş', 'o\u0308': 'ö', 'u\u0308': 'ü', 'g\u0306': 'ğ' }
 
 const PLAIN = { ş: 's', ç: 'c', ğ: 'g', ö: 'o', ü: 'u' }
-const SKIP = /[\p{M}\p{Cf}\u3164\u115F\u1160\u2800]/u
+const YOTATED = { я: 'а', ю: 'у' } // read as two letters: й + а
+const SKIP = /[ьъ\p{M}\p{Cf}\u3164\u115F\u1160\u2800]/iu
 const LETTER = /\p{L}/u
 const DIGIT = /\p{Nd}/u
 const AZ_LETTER = /[əışçğöü]/
@@ -100,6 +101,10 @@ function scan(text) {
     }
     if (raw > '\u007f' && !LATIN[raw] && !CYRILLIC[raw] && !PLAIN[raw]) raw = [...raw.normalize('NFKC').toLowerCase()][0]
     if (raw > '\u007f' && !LATIN[raw] && !CYRILLIC[raw] && !PLAIN[raw]) raw = [...raw.normalize('NFD')][0]
+    if (YOTATED[raw]) {
+      unit.push({ raw: 'й', letter: true, any: false, start, end: at })
+      raw = YOTATED[raw]
+    }
     const letter = LETTER.test(raw)
     const any = raw === '*' || raw === '#'
     const before = unit.length > 2 && unit.at(-1).raw === raw && unit.at(-2).raw === raw && unit.at(-1)

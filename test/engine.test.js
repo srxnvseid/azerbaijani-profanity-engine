@@ -40,6 +40,23 @@ test('levels include the stronger ones', () => {
   assert.throws(() => createFilter({ level: 'nope' }), TypeError)
 })
 
+test('max adds insults that are also ordinary words', () => {
+  const max = createFilter({ level: 'max' })
+  for (const word of list('eşşək | zibil | cırıq | dələduz')) assert.ok(mild.isClean(word) && !max.isClean(word), word)
+  for (const word of list('maliyyə | malik | dəlil | get-gedə | Məmmədəli | pozğunluq')) assert.ok(max.isClean(word), word)
+})
+
+test('Russian, Turkish and English swears used in Azerbaijan', () => {
+  for (const word of list('бля | шлюха | заебал | похуй | zaebal | kaltak | hassiktir | motherfucker | bitch')) assert.equal(isClean(word), false, word)
+})
+
+test('words of each level', () => {
+  const medium = createFilter({ level: 'medium' })
+  for (const word of list('sikdiyimin | yekəgöt | prostitutka | başına işəyim | dalıva soxum')) assert.equal(isClean(word), false, word)
+  for (const word of list('soxasox | osturub | domalt | köpoğlu | it oğlu | itin qızı | soysuz | zatı qırıq | çurka | сволочь')) assert.ok(isClean(word) && !medium.isClean(word), word)
+  for (const word of list('sərsəm | dangalaq | başı xarab | gəbərsin | cəhənnəm ol | qırışmal')) assert.ok(medium.isClean(word) && !mild.isClean(word), word)
+})
+
 test('categories, allow and block', () => {
   assert.ok(createFilter({ categories: ['slur'] }).isClean('sikdir'))
   assert.ok(createFilter({ allow: ['got'] }).isClean('I got it'))

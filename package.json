@@ -1,6 +1,6 @@
 {
   "name": "azerbaijani-profanity-engine",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Rule-based profanity filter for Azerbaijani. No AI, no dependencies.",
   "type": "module",
   "main": "./src/index.js",

@@ -14,7 +14,7 @@ Heç nə quraşdırmadan, birbaşa veb səhifədə də işlədə bilərsiniz:
 
 ```html
 <script type="module">
-  import { check } from 'https://cdn.jsdelivr.net/gh/srxnvseid/azerbaijani-profanity-engine@v0.1.0/src/index.js'
+  import { check } from 'https://cdn.jsdelivr.net/gh/srxnvseid/azerbaijani-profanity-engine@v0.2.0/src/index.js'
 </script>
 ```
 
@@ -45,6 +45,7 @@ if (!result.ok) {
 | `strong` (standart) | Yalnız ağır söyüşlər | Elan saytı, şərhlər |
 | `medium` | Üstəgəl təhqirlər | Çat, oyun |
 | `mild` | Üstəgəl yüngül təhqirlər | Məktəb və uşaq tətbiqləri |
+| `max` | Üstəgəl adi mənası da olan təhqirlər, məsələn `heyvan` | Hər nəticəni insan yoxlayırsa |
 
 ```js
 import { createFilter } from 'azerbaijani-profanity-engine'
@@ -57,6 +58,18 @@ const filter = createFilter({
 
 filter.isClean('Filankəsin evi')  // false
 ```
+
+## Şübhə olanda bildirir
+
+Söyüşü buraxmaq səhv xəbərdarlıqdan pisdir. Ona görə bu filtr şübhəli sözü də bildirir: söz əsasən söyüş kimi işlənirsə, nadir təmiz mənası olsa belə, tapılır.
+
+Yəni bəzən təmiz söz də tutula bilər. Buna hazır olun:
+
+- İstifadəçiyə mətni düzəldib yenidən göndərmək imkanı verin. Bir nəticəyə görə heç kimi bloklamayın.
+- Sizə lazım olan təmiz sözləri `allow` siyahısına yazın.
+- `max` səviyyəsini yalnız çoxlu səhv xəbərdarlığa razısınızsa seçin.
+
+Gündəlik sözlər yenə qorunur: hər dəyişiklik [təmiz sözlər siyahısı](test/clean.txt) ilə yoxlanır.
 
 ## 4. Məsləhətlər
 
@@ -73,7 +86,7 @@ Təmiz söz bloklanır, yoxsa söyüş keçir? [Bizə yazın](https://github.com
 
 1. Sözü [`src/words.js`](src/words.js) faylına yazın.
 2. Ona oxşayan təmiz sözləri [`test/clean.txt`](test/clean.txt) faylına əlavə edin.
-3. `npm test` əmrini işlədin. Təmiz sözü bloklayan söz qəbul edilmir.
+3. `npm test` əmrini işlədin. Geniş işlənən təmiz söz tutulursa, yeni sözü dəqiqləşdirin və ya `max` səviyyəsinə keçirin.
 
 ## Təşəkkür
 
