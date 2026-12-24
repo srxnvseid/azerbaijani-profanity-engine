@@ -1,5 +1,5 @@
 /**
- * The word list. Read "Adding a word" in README.md before you edit it.
+ * The word list. Read "Help improve it" in README.en.md before you edit it.
  *
  * Fields
  *   root    the word itself plus Azerbaijani endings (göt, götün, götdəki)

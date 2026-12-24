@@ -1,18 +1,18 @@
-<img src="docs/logo.svg" width="88" alt="azerbaijani-profanity-engine logo">
+<img src="docs/logo.svg" width="88" alt="azerbaijani-profanity-engine loqosu">
 
 # azerbaijani-profanity-engine
 
-Finds swear words in Azerbaijani text. Plain rules: no AI, no network calls, no dependencies. Works in browsers and in Node 18+.
+Azərbaycan dilində yazılmış mətndə söyüşləri tapır. Sadə qaydalarla işləyir: süni intellekt, internet sorğusu və əlavə paket yoxdur. Brauzerdə və Node 18+ ilə işləyir.
 
-[Azərbaycanca](README.az.md)
+Azərbaycanca · [English](README.en.md)
 
-## 1. Install
+## 1. Quraşdırın
 
 ```sh
 npm install github:srxnvseid/azerbaijani-profanity-engine
 ```
 
-Or use it in a web page without installing anything:
+Heç nə quraşdırmadan, birbaşa veb səhifədə də işlədə bilərsiniz:
 
 ```html
 <script type="module">
@@ -20,35 +20,35 @@ Or use it in a web page without installing anything:
 </script>
 ```
 
-## 2. Check a text
+## 2. Mətni yoxlayın
 
 ```js
 import { check, isClean, mask } from 'azerbaijani-profanity-engine'
 
 isClean('Salam, necəsən?')  // true
 check(text)                 // { ok, matches }
-mask(text)                  // the same text, with swear words replaced by ***
+mask(text)                  // həmin mətn, söyüşlərin yerində ***
 ```
 
-`check` tells you what was found and where:
+`check` nəyin və harada tapıldığını göstərir:
 
 ```js
 const result = check(text)
 
 if (!result.ok) {
-  showError(`Please change this word: ${result.matches[0].text}`)
+  showError(`Bu sözü dəyişin: ${result.matches[0].text}`)
 }
 ```
 
-| Field of a match | Meaning |
+| Nəticənin sahəsi | Mənası |
 |---|---|
-| `text` | The word as the person wrote it |
-| `start`, `end` | Its position in the text |
-| `word` | The dictionary word it matched |
-| `level` | `strong`, `medium`, `mild` or `max` |
-| `category` | `profanity`, `sexual`, `insult`, `slur`, or `custom` for your own words |
+| `text` | Sözün istifadəçinin yazdığı forması |
+| `start`, `end` | Mətndəki yeri |
+| `word` | Lüğətdə uyğun gələn söz |
+| `level` | `strong`, `medium`, `mild` və ya `max` |
+| `category` | `profanity` (söyüş), `sexual` (cinsi), `insult` (təhqir), `slur` (alçaldıcı ad) və ya öz sözləriniz üçün `custom` |
 
-## 3. Choose how strict it is
+## 3. Nə qədər sərt olacağını seçin
 
 ```js
 import { createFilter } from 'azerbaijani-profanity-engine'
@@ -62,72 +62,72 @@ const filter = createFilter({
 filter.isClean('Filankəsin evi')  // false
 ```
 
-| Setting | Meaning |
+| Seçim | Mənası |
 |---|---|
-| `level` | `strong` (default): only heavy swearing. `medium`: also common insults. `mild`: also light insults. `max`: also insults that are ordinary words too, like `heyvan` (animal) |
-| `categories` | Only these categories. Default: all |
-| `allow` | Words that always pass, with everything that starts with them |
-| `block` | Your own words. Azerbaijani endings are added for you |
+| `level` | `strong` (standart): yalnız ağır söyüşlər. `medium`: üstəgəl geniş yayılmış təhqirlər. `mild`: üstəgəl yüngül təhqirlər. `max`: üstəgəl adi mənası da olan təhqirlər, məsələn `heyvan` |
+| `categories` | Yalnız bu kateqoriyalar. Standart: hamısı |
+| `allow` | Həmişə keçən sözlər və onlarla başlayan bütün sözlər |
+| `block` | Öz sözləriniz. Azərbaycan dilinin şəkilçiləri avtomatik əlavə olunur |
 
-Create the filter once and reuse it.
+Filtri bir dəfə yaradın və hər yerdə onu işlədin.
 
-| You are building | Start with |
+| Nə hazırlayırsınız | Nədən başlayın |
 |---|---|
-| A marketplace or a comment section | `strong` |
-| A chat or a game | `medium`, with `mask` |
-| A school or children's app | `mild` |
-| A place where a person reviews every match | `max` |
+| Elan saytı və ya şərhlər | `strong` |
+| Çat və ya oyun | `medium`, `mask` ilə birlikdə |
+| Məktəb və ya uşaq tətbiqi | `mild` |
+| Hər nəticəni insanın yoxladığı yer | `max` |
 
-## 4. Use it well
+## 4. Düzgün istifadə edin
 
-- Check on your server too. Anyone can skip a check that runs only in the browser.
-- Limit the text length before you check it.
-- Show the person which word was found, so they can fix it.
-- For the first week, only log matches. Then turn on blocking.
+- Mətni serverdə də yoxlayın. Yalnız brauzerdə olan yoxlamadan yan keçmək asandır.
+- Yoxlamadan əvvəl mətnin uzunluğunu məhdudlaşdırın.
+- İstifadəçiyə hansı sözün tapıldığını göstərin ki, düzəldə bilsin.
+- İlk həftə nəticələri yalnız qeyd edin, sonra bloklamağa başlayın.
 
-## When in doubt, it reports
+## Şübhə olanda bildirir
 
-A missed swear word is worse than a false alarm, so this engine prefers false alarms. A word that is mostly used as a swear is reported even if it also has a rare clean meaning.
+Söyüşü buraxmaq səhv xəbərdarlıqdan pisdir. Ona görə bu filtr şübhəli sözü də bildirir: söz əsasən söyüş kimi işlənirsə, nadir təmiz mənası olsa belə, tapılır.
 
-That means you will sometimes see a clean word reported. Plan for it:
+Yəni bəzən təmiz söz də tutula bilər. Buna hazır olun:
 
-- Let people edit their text and try again. Do not ban anyone because of one match.
-- Pass clean words your users need in `allow`.
-- Use `max` only if you accept many false alarms. It reports everyday words such as `heyvan`.
+- İstifadəçiyə mətni düzəldib yenidən göndərmək imkanı verin. Bir nəticəyə görə heç kimi bloklamayın.
+- Sizə lazım olan təmiz sözləri `allow` siyahısına yazın.
+- `max` səviyyəsini yalnız çoxlu səhv xəbərdarlığa razısınızsa seçin. O, `heyvan` kimi gündəlik sözləri də bildirir.
 
-Common everyday words are still protected: every change is tested against [a list of them](test/clean.txt).
+Geniş işlənən gündəlik sözlər yenə qorunur: hər dəyişiklik [təmiz sözlər siyahısı](test/clean.txt) ilə yoxlanır.
 
-## What it handles
+## Nələri tanıyır
 
-- Azerbaijani word endings
-- Text typed without ə, ş, ı, ç, ğ, ö, ü
-- Cyrillic letters, also mixed with Latin ones
-- Russian, Turkish and English swear words that people in Azerbaijan often use
-- Digits and symbols used as letters
-- Spaces, dots and repeated letters inside a word
+- Azərbaycan dilinin şəkilçilərini
+- ə, ş, ı, ç, ğ, ö, ü hərfləri olmadan yazılmış mətni
+- Kiril hərflərini, latın hərfləri ilə qarışıq yazılanda da
+- Azərbaycanda tez-tez işlənən rus, türk və ingilis söyüşlərini
+- Hərf yerinə yazılan rəqəm və işarələri
+- Sözün içindəki boşluqları, nöqtələri və təkrarlanan hərfləri
 
-Everyday words that only look similar pass: `şikayət`, `pişik`, `motosiklet`, `damcıq`, `götürmək`.
+Yalnız oxşar görünən gündəlik sözlər keçir: `şikayət`, `pişik`, `motosiklet`, `damcıq`, `götürmək`.
 
-## Limits
+## Nələri bacarmır
 
-- It knows words, not meaning. A quote, a joke and an insult look the same.
-- The English word `got` is reported, because it is also how many people type an Azerbaijani swear word. If your users write English, pass `allow: ['got']`.
-- It does not look for threats, drugs, gambling, spam or adverts.
+- Sözləri tanıyır, mənanı yox. Sitat, zarafat və təhqir onun üçün eynidir.
+- İngilis dilindəki `got` sözünü də bildirir, çünki çoxları bir Azərbaycan söyüşünü belə yazır. İstifadəçiləriniz ingiliscə yazırsa, `allow: ['got']` əlavə edin.
+- Hədə, narkotik, qumar, spam və reklam axtarmır.
 
-## Help improve it
+## Kömək edin
 
-Found a clean word that is blocked, or a swear word that passes? [Open an issue](https://github.com/srxnvseid/azerbaijani-profanity-engine/issues).
+Təmiz söz bloklanır, yoxsa söyüş keçir? [Bizə yazın](https://github.com/srxnvseid/azerbaijani-profanity-engine/issues).
 
-To add a word yourself:
+Özünüz söz əlavə etmək üçün:
 
-1. Add it to [`src/words.js`](src/words.js). The top of the file explains the fields.
-2. Add similar clean words to [`test/clean.txt`](test/clean.txt).
-3. Run `npm test`. If a common clean word fails, narrow the new word or put it in `max`.
+1. Sözü [`src/words.js`](src/words.js) faylına yazın. Faylın əvvəlində sahələr izah olunur.
+2. Ona oxşayan təmiz sözləri [`test/clean.txt`](test/clean.txt) faylına əlavə edin.
+3. `npm test` əmrini işlədin. Geniş işlənən təmiz söz tutulursa, yeni sözü dəqiqləşdirin və ya `max` səviyyəsinə keçirin.
 
-## Credits
+## Təşəkkür
 
-Thanks to [terrible10day](https://github.com/Terrible10day).
+[terrible10day](https://github.com/Terrible10day) istifadəçisinə təşəkkür edirik.
 
-## License
+## Lisenziya
 
 [MIT](LICENSE)
