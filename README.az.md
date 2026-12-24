@@ -1,3 +1,5 @@
+<img src="docs/logo.svg" width="88" alt="azerbaijani-profanity-engine logo">
+
 # azerbaijani-profanity-engine
 
 Azərbaycan dilində yazılmış mətndə söyüşləri tapır. Sadə qaydalarla işləyir: süni intellekt, internet sorğusu və əlavə paket yoxdur. Brauzerdə və Node 18+ ilə işləyir.

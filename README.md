@@ -1,3 +1,5 @@
+<img src="docs/logo.svg" width="88" alt="azerbaijani-profanity-engine logo">
+
 # azerbaijani-profanity-engine
 
 Finds swear words in Azerbaijani text. Plain rules: no AI, no network calls, no dependencies. Works in browsers and in Node 18+.
